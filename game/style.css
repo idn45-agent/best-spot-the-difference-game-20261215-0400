@@ -1,0 +1,33 @@
+/* Twin Tides stage: one fixed 1280x800 canvas, letterboxed to the window. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070b1d;
+}
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #16204a 0%, #0b1129 55%, #070b1d 100%);
+}
+#game {
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
